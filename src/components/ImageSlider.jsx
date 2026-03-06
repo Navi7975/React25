@@ -31,13 +31,26 @@ export default function ImageSlider({ url, limit }) {
     }
 
     function handleNext() {
-        SetCurImage(curImage === images.length - 1 ? 0 : curImage + 1)
-    } 
+        SetCurImage(prev => (prev + 1) % images.length);
+    }
 
     useEffect(() => {
         if (url !== '') fetchImages(url)
     }, [url])
     console.log(images)
+
+    // useEffect(() => {
+    //     if (images.length === 0) return;
+
+    //     const timer = setInterval(() => {
+    //         SetCurImage(prev =>
+    //             prev === images.length - 1 ? 0 : prev + 1
+    //         );
+    //     }, 3000);
+
+    //     return () => clearInterval(timer);
+
+    // }, [images]);
 
     if (loading) {
         return <div>Please wait the data is loading.........</div>

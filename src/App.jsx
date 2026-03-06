@@ -4,6 +4,7 @@ import Accordian from "./components/Accordian";
 import RandomColor from './components/RandomColor';
 import StarRating from './components/StarRating';
 import ImageSlider from './components/ImageSlider';
+import Home from './components/Home';
 
 
 
@@ -14,6 +15,7 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<Home />} />
           <Route path="/accordian" element={<Accordian />} />
           <Route path="/random-color" element={<RandomColor />} />
           <Route path="/star-rating" element={<StarRating />} />

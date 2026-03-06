@@ -21,7 +21,7 @@ export default function StarRating({ noOfStars = 10 }) {
 
     return (
         <div>
-            {[...Array(noOfStars)].map((_, index) => (
+            {Array.from({ length: noOfStars }).map((_, index) => (
                 <FaStar
                     key={index}
                     className={index <= (hover || rating) ? "active" : "inActive"}

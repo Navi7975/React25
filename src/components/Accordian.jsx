@@ -15,11 +15,12 @@ function Accordian() {
     }
 
     function handleMultiSelection(id) {
-        let copyMulti = [...selectedItem];
-        const findIndexOfCurrentId = copyMulti.indexOf(id)
-        if (findIndexOfCurrentId === -1) copyMulti.push(id)
-        else copyMulti.splice(findIndexOfCurrentId, 1)
-        setSelectedItem(copyMulti);
+        setSelectedItem(prev => {
+            return prev.includes(id)
+                ? prev.filter(item => item !== id)
+                : [...prev, id]
+
+        });
 
     }
 
